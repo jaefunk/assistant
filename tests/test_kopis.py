@@ -6,6 +6,7 @@ import pytest
 
 from assistant.models import SourceSpec
 from assistant.sources import get_source
+from assistant.sources.base import PartialFailure
 from assistant.sources.kopis import (
     KopisSource,
     date_chunks,
@@ -231,6 +232,46 @@ def test_blocked_response_is_retried() -> None:
     items = _source(httpx.Client(transport=httpx.MockTransport(handler))).fetch(_spec(), limit=10)
     assert len(_news(items)) == 3
     assert calls["n"] >= 2
+
+
+def test_connect_timeout_is_retried() -> None:
+    calls = {"n": 0}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise httpx.ConnectTimeout("timed out", request=request)
+        if request.url.path.endswith("/pblprfr"):
+            return httpx.Response(200, text=LIST_XML)
+        return httpx.Response(200, text=DETAILS[request.url.path.rsplit("/", 1)[-1]])
+
+    items = _source(httpx.Client(transport=httpx.MockTransport(handler))).fetch(_spec(), limit=10)
+    assert len(_news(items)) == 3
+
+
+def test_persistent_connect_timeout_reports_from_ledger(tmp_path) -> None:
+    """KOPIS 에 접속이 안 되는 날: 장부에 있는 예정 공연은 그대로 싣고 실패를 함께 알린다."""
+    store_path = tmp_path / "store.json"
+    _source(_client([]), store_path=store_path).fetch(_spec(), limit=10)
+
+    def down(request: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectTimeout("timed out", request=request)
+
+    client = httpx.Client(transport=httpx.MockTransport(down))
+    with pytest.raises(PartialFailure) as info:
+        _source(client, store_path=store_path, today=date(2026, 10, 17)).fetch(_spec(), limit=10)
+    assert "timed out" in str(info.value)
+    assert [i.title for i in _standing(info.value.items)] == [
+        "손열음 피아노 리사이틀",
+        "KBS교향악단 제832회 정기연주회",
+        "손열음 부산 리사이틀",
+    ]
+    assert _news(info.value.items) == []
+
+    # 장부가 없으면 보여줄 게 없으니 보통 실패로 올라간다
+    with pytest.raises(RuntimeError) as plain:
+        _source(client, store_path=tmp_path / "none.json").fetch(_spec(), limit=10)
+    assert not isinstance(plain.value, PartialFailure)
 
 
 def test_time_budget_stops_early() -> None:

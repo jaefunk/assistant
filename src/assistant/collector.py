@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 
 from assistant.models import InterestDigest, Item, Settings
 from assistant.sources import get_source
+from assistant.sources.base import PartialFailure
 
 log = logging.getLogger(__name__)
 
@@ -17,10 +18,14 @@ def collect(settings: Settings) -> list[InterestDigest]:
     for interest in settings.interests:
         digest = InterestDigest(interest=interest)
         for spec in interest.sources:
+            label = _host(spec.url) or ", ".join(spec.names)
             try:
                 items = get_source(spec.type).fetch(spec, settings.max_items_per_source)
+            except PartialFailure as exc:  # 실패했지만 보여줄 것은 있다 (예: 장부의 예정 공연)
+                log.warning("수집 일부 실패: %s %s (%s): %s", spec.type, label, interest.name, exc)
+                digest.failures.append(f"{interest.name} · {spec.type} {label}: {str(exc)[:120]}")
+                items = exc.items
             except Exception as exc:  # 소스 하나가 죽어도 리포트 전체는 나가야 한다
-                label = _host(spec.url) or ", ".join(spec.names)
                 log.warning("수집 실패: %s %s (%s): %s", spec.type, label, interest.name, exc)
                 digest.failures.append(f"{interest.name} · {spec.type} {label}: {str(exc)[:120]}")
                 continue
