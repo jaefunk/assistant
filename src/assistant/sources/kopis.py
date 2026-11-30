@@ -35,6 +35,8 @@ API 메모 (가이드 v5.0 기준):
 - 오류도 HTTP 200 으로 오고 본문에 <returncode>, <errmsg> 가 있다.
 - 방화벽이 'Request Blocked'(HTTP 400 HTML) 로 불규칙하게 막는다 (2026-10 실측, 호출 간격과
   무관). 7초 간격을 두고, 막히면 30초 쉬었다가 다시 시도하면 통과한다.
+- 접속 자체가 안 되는 날도 있다 (2026-11 실측, ConnectTimeout 이 며칠에 한 번). 차단과 같이
+  쉬었다가 재시도하고, 끝내 안 되면 장부에 있는 예정 공연만 리포트에 싣고 실패를 표시한다.
   python-httpx 기본 User-Agent 는 아예 400 으로 막힌다.
 - 이용약관상 출처 표기가 의무다 (Item.attribution 으로 리포트 끝에 표시).
 """
@@ -53,6 +55,7 @@ from pathlib import Path
 import httpx
 
 from assistant.models import Item, SourceSpec
+from assistant.sources.base import PartialFailure
 
 log = logging.getLogger(__name__)
 
@@ -103,8 +106,28 @@ class KopisSource:
         self._max_detail = max_detail
 
     def fetch(self, spec: SourceSpec, limit: int) -> list[Item]:
-        """장부를 동기화한 뒤 보고 대기 공연(새 소식)과 예정 공연 전체(standing)를 돌려준다."""
-        today, store = self.sync(spec)
+        """장부를 동기화한 뒤 보고 대기 공연(새 소식)과 예정 공연 전체(standing)를 돌려준다.
+
+        동기화가 실패해도 장부에 있는 것은 그대로 싣는다 (PartialFailure 로 실패를 함께 알린다).
+        """
+        try:
+            today, store = self.sync(spec)
+        except Exception as exc:
+            today = self._today or date.today()
+            store = load_store(self._store_path, today)
+            if not store["performances"]:
+                raise
+            log.warning(
+                "kopis: 동기화 실패, 장부(%d건)로 리포트합니다: %s", len(store["performances"]), exc
+            )
+            raise PartialFailure(
+                str(exc), self._items_from_store(spec, limit, today, store)
+            ) from exc
+        return self._items_from_store(spec, limit, today, store)
+
+    def _items_from_store(
+        self, spec: SourceSpec, limit: int, today: date, store: dict
+    ) -> list[Item]:
         performances: dict[str, dict] = store["performances"]
 
         items: list[Item] = []
@@ -276,18 +299,29 @@ class KopisSource:
         return rows[0] if rows else {}
 
     def _get(self, url: str, params: dict[str, str]) -> str:
+        last_error = ""
         for attempt in (1, 2, 3):
             if self._delay:
                 time.sleep(self._delay)
-            response = self._client.get(url, params=params)
+            wait = self._backoff * 2 ** (attempt - 1)
+            try:
+                response = self._client.get(url, params=params)
+            except httpx.TransportError as exc:
+                # 접속 불가·시간 초과. 서버 쪽 일시 장애가 잦아 쉬었다가 다시 시도한다.
+                last_error = f"{type(exc).__name__}: {exc}"
+                log.warning(
+                    "kopis: 접속 실패 (%s): %s, %.0f초 후 재시도 %d", url, exc, wait, attempt
+                )
+                if wait:
+                    time.sleep(wait)
+                continue
             body = response.text.strip()
             if response.status_code >= 400 and BLOCKED_MARKER in body:
                 # 방화벽 차단. 잠시 쉬고 다시 시도한다.
-                log.warning(
-                    "kopis: 요청 차단됨 (%s), %.0f초 후 재시도 %d", url, self._backoff, attempt
-                )
-                if self._backoff:
-                    time.sleep(self._backoff)
+                last_error = "Request Blocked"
+                log.warning("kopis: 요청 차단됨 (%s), %.0f초 후 재시도 %d", url, wait, attempt)
+                if wait:
+                    time.sleep(wait)
                 continue
             if response.status_code >= 400:
                 # 본문에 이유가 있는 경우가 많다. 로그에 남긴다.
@@ -296,8 +330,9 @@ class KopisSource:
                 )
             if body:
                 return response.text
+            last_error = "빈 응답"
             log.warning("kopis: 빈 응답 (%s), 재시도 %d", url, attempt)
-        raise KopisBlocked(f"kopis: 요청이 계속 실패합니다 ({url})")
+        raise KopisBlocked(f"kopis: 요청이 계속 실패합니다 ({url}): {last_error}")
 
 
 # --- 장부 ---------------------------------------------------------------------

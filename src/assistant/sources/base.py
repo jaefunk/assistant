@@ -15,3 +15,14 @@ class Source(Protocol):
     """
 
     def fetch(self, spec: SourceSpec, limit: int) -> list[Item]: ...
+
+
+class PartialFailure(RuntimeError):
+    """수집은 실패했지만 보여줄 수 있는 항목은 있다 (예: 장부에 있는 예정 공연).
+
+    collector 는 items 를 리포트에 싣고 실패도 함께 표시한다.
+    """
+
+    def __init__(self, message: str, items: list[Item]) -> None:
+        super().__init__(message)
+        self.items = items

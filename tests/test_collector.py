@@ -3,6 +3,7 @@ from datetime import UTC, datetime
 from assistant.collector import collect
 from assistant.models import Interest, Item, Settings, SourceSpec
 from assistant.sources import REGISTRY
+from assistant.sources.base import PartialFailure
 
 
 class _FakeSource:
@@ -17,6 +18,21 @@ class _FakeSource:
 class _BrokenSource:
     def fetch(self, spec: SourceSpec, limit: int) -> list[Item]:
         raise RuntimeError("boom")
+
+
+class _PartialSource:
+    def fetch(self, spec: SourceSpec, limit: int) -> list[Item]:
+        raise PartialFailure("timed out", [Item(title="장부", url="https://x/9", standing=True)])
+
+
+def test_collect_keeps_items_from_partial_failure(monkeypatch) -> None:
+    monkeypatch.setitem(REGISTRY, "partial", _PartialSource)
+    settings = Settings(
+        interests=(Interest(name="T", sources=(SourceSpec(type="partial", names=("a",)),)),)
+    )
+    digests = collect(settings)
+    assert [i.title for i in digests[0].items] == ["장부"]
+    assert digests[0].failures == ["T · partial a: timed out"]
 
 
 def test_collect_sorts_newest_first_and_undated_last(monkeypatch) -> None:
