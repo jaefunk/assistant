@@ -19,41 +19,29 @@ concurrency:
   group: interest-report
   cancel-in-progress: false
 
+# KOPIS 는 러너에 따라 접속이 안 될 때가 있다 (2026-11 실측). 접속이 안 되는 러너에 걸리면
+# 메일을 보내기 전에 실패시키고 다른 러너에서 두 번까지 다시 시도한다. 그래도 안 되면
+# KOPIS 없이(장부의 예정 공연만) 리포트를 보낸다.
 jobs:
-  report:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: true
-      - name: Install
-        run: uv sync --frozen
-
-      - name: Generate report
-        env:
-          KOPIS_API_KEY: ${{ secrets.KOPIS_API_KEY }}
-          KOPIS_FULL_SYNC: ${{ inputs.kopis_full_sync && '1' || '' }}
-          SMTP_HOST: ${{ vars.SMTP_HOST }}
-          SMTP_PORT: ${{ vars.SMTP_PORT }}
-          SMTP_USER: ${{ secrets.SMTP_USER }}
-          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
-          MAIL_TO: ${{ secrets.MAIL_TO }}
-          MAIL_FROM: ${{ vars.MAIL_FROM }}
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
-          NTFY_SERVER: ${{ vars.NTFY_SERVER }}
-          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
-        run: uv run assistant report --email --push
-
-      - name: Commit report
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/ data/
-          if git diff --cached --quiet; then
-            echo "변경된 리포트가 없습니다."
-            exit 0
-          fi
-          git commit -m "report: $(date -u +%Y-%m-%d)"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push
+  try1:
+    uses: ./.github/workflows/_report-job.yml
+    secrets: inherit
+    with:
+      require_kopis: true
+      kopis_full_sync: ${{ inputs.kopis_full_sync == true }}
+  try2:
+    needs: try1
+    if: failure()
+    uses: ./.github/workflows/_report-job.yml
+    secrets: inherit
+    with:
+      require_kopis: true
+      kopis_full_sync: ${{ inputs.kopis_full_sync == true }}
+  without-kopis:
+    needs: [try1, try2]
+    if: ${{ always() && needs.try1.result == 'failure' && needs.try2.result == 'failure' }}
+    uses: ./.github/workflows/_report-job.yml
+    secrets: inherit
+    with:
+      require_kopis: false
+      kopis_full_sync: ${{ inputs.kopis_full_sync == true }}

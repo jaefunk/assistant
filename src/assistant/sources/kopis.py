@@ -37,6 +37,10 @@ API 메모 (가이드 v5.0 기준):
   무관). 7초 간격을 두고, 막히면 30초 쉬었다가 다시 시도하면 통과한다.
 - 접속 자체가 안 되는 날도 있다 (2026-11 실측, ConnectTimeout 이 며칠에 한 번). 차단과 같이
   쉬었다가 재시도하고, 끝내 안 되면 장부에 있는 예정 공연만 리포트에 싣고 실패를 표시한다.
+  같은 시각 다른 러너에서는 되는 것으로 보아 러너 IP 에 따른 차단으로 추정. 워크플로가 접속을
+  먼저 확인하고 안 되면 다른 러너에서 다시 돈다.
+- 가이드의 http://www.kopis.or.kr 주소는 두세 번째 요청부터 400 으로 막히는 일이 잦고,
+  https://kopis.or.kr 는 같은 조건에서 통과했다 (2026-12 실측). 기본 주소를 https 로 둔다.
   python-httpx 기본 User-Agent 는 아예 400 으로 막힌다.
 - 이용약관상 출처 표기가 의무다 (Item.attribution 으로 리포트 끝에 표시).
 """
@@ -59,7 +63,7 @@ from assistant.sources.base import PartialFailure
 
 log = logging.getLogger(__name__)
 
-BASE_URL = os.environ.get("KOPIS_BASE_URL", "http://www.kopis.or.kr/openApi/restful")
+BASE_URL = os.environ.get("KOPIS_BASE_URL", "https://kopis.or.kr/openApi/restful")
 DEFAULT_GENRES = ("CCCA", "CCCD")  # 서양음악(클래식), 대중음악
 CHUNK_DAYS = 31
 ROWS = 100
