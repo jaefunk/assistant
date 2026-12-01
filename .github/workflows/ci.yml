@@ -21,3 +21,17 @@ jobs:
         run: uv run ruff format --check .
       - name: Test
         run: uv run pytest
+      - name: KOPIS connectivity diag (temporary)
+        run: |
+          echo "egress ip: $(curl -sS -m 10 https://api.ipify.org || echo '?')"
+          getent hosts www.kopis.or.kr kopis.or.kr || true
+          for i in 1 2 3; do
+            for u in "http://www.kopis.or.kr/openApi/restful/pblprfr?service=x" \
+                     "https://www.kopis.or.kr/openApi/restful/pblprfr?service=x" \
+                     "https://kopis.or.kr/openApi/restful/pblprfr?service=x" \
+                     "https://kopis.or.kr/por/main/main.do"; do
+              printf '%s -> ' "$u"
+              curl -sS -o /dev/null -m 25 -A "Mozilla/5.0" -w "%{http_code} connect=%{time_connect}s total=%{time_total}s\n" "$u" || echo "FAILED"
+            done
+            sleep 10
+          done
