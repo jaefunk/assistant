@@ -1,0 +1,67 @@
+name: Report job (reusable)
+
+# report.yml 이 부르는 실제 작업. 러너마다 KOPIS 접속 가부가 달라서(일부 러너 IP 는 접속 시간 초과),
+# require_kopis 가 켜져 있으면 먼저 접속을 확인하고 안 되면 메일을 보내기 전에 실패해
+# 호출한 쪽이 다른 러너에서 다시 시도하게 한다.
+on:
+  workflow_call:
+    inputs:
+      require_kopis:
+        description: "KOPIS 접속이 안 되면 리포트를 만들지 않고 실패 (다른 러너에서 재시도용)"
+        type: boolean
+        default: true
+      kopis_full_sync:
+        type: boolean
+        default: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install
+        run: uv sync --frozen
+
+      - name: Probe KOPIS
+        if: inputs.require_kopis
+        run: |
+          for i in 1 2 3; do
+            if curl -sS -m 15 -o /dev/null -A "Mozilla/5.0 (compatible; assistant-report/0.1)" \
+                 "https://kopis.or.kr/openApi/restful/pblprfr?service=probe"; then
+              echo "KOPIS 접속 확인"; exit 0
+            fi
+            echo "KOPIS 접속 실패 ($i/3)"; sleep 20
+          done
+          echo "::error::이 러너에서는 KOPIS 에 접속할 수 없습니다. 다른 러너에서 다시 시도합니다."
+          exit 1
+
+      - name: Generate report
+        env:
+          KOPIS_API_KEY: ${{ secrets.KOPIS_API_KEY }}
+          KOPIS_FULL_SYNC: ${{ inputs.kopis_full_sync && '1' || '' }}
+          SMTP_HOST: ${{ vars.SMTP_HOST }}
+          SMTP_PORT: ${{ vars.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          MAIL_FROM: ${{ vars.MAIL_FROM }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          NTFY_SERVER: ${{ vars.NTFY_SERVER }}
+          NTFY_TOKEN: ${{ secrets.NTFY_TOKEN }}
+        run: uv run assistant report --email --push
+
+      - name: Commit report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/ data/
+          if git diff --cached --quiet; then
+            echo "변경된 리포트가 없습니다."
+            exit 0
+          fi
+          git commit -m "report: $(date -u +%Y-%m-%d)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
