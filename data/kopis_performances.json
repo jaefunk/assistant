@@ -11055,7 +11055,7 @@
   "PF307120": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-11-22",
+   "checked": "2026-12-04",
    "detail": null,
    "fcltynm": "SC BRIGHT HALL",
    "first_seen": "2026-11-20",
@@ -15819,8 +15819,8 @@
    "prfnm": "과천시립여성합창단 콰이어시리즈 3, A Celebration of Harmony [과천]",
    "prfpdfrom": "2026.12.04",
    "prfpdto": "2026.12.04",
-   "prfstate": "공연중",
-   "updated": "2026-12-03"
+   "prfstate": "공연완료",
+   "updated": "2026-12-04"
   },
   "PF308121": {
    "area": "서울특별시",
@@ -16119,7 +16119,7 @@
    "prfnm": "쌀롱드무지끄, UN Univers: 하나의 세계",
    "prfpdfrom": "2026.12.04",
    "prfpdto": "2026.12.04",
-   "prfstate": "공연중",
+   "prfstate": "공연완료",
    "updated": "2026-12-04"
   },
   "PF308218": {
