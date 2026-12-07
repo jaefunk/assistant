@@ -24,36 +24,27 @@ concurrency:
   group: interest-report   # 리포트 실행과 같은 그룹: 장부를 동시에 고치지 않게
   cancel-in-progress: false
 
+# 접속이 안 되는 러너에 걸리면 바로 실패하고 다른 러너에서 두 번까지 다시 시도한다.
 jobs:
-  sync:
-    runs-on: ubuntu-latest
-    timeout-minutes: 300
-    steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
-        with:
-          enable-cache: true
-      - name: Install
-        run: uv sync --frozen
-
-      - name: Sync KOPIS ledger
-        env:
-          KOPIS_API_KEY: ${{ secrets.KOPIS_API_KEY }}
-        run: |
-          FLAGS="--budget-minutes ${{ inputs.budget_minutes || 120 }}"
-          if [ "${{ inputs.full_sync }}" = "true" ]; then FLAGS="$FLAGS --full-sync"; fi
-          uv run assistant sync-kopis $FLAGS
-
-      - name: Commit ledger
-        if: always()   # 동기화가 중간에 실패해도 그때까지의 장부는 저장한다
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/
-          if git diff --cached --quiet; then
-            echo "변경된 장부가 없습니다."
-            exit 0
-          fi
-          git commit -m "kopis: 장부 동기화 $(date -u +%Y-%m-%d)"
-          git pull --rebase origin "${GITHUB_REF_NAME}"
-          git push
+  try1:
+    uses: ./.github/workflows/_kopis-sync-job.yml
+    secrets: inherit
+    with:
+      budget_minutes: ${{ inputs.budget_minutes || 120 }}
+      full_sync: ${{ inputs.full_sync == true }}
+  try2:
+    needs: try1
+    if: failure()
+    uses: ./.github/workflows/_kopis-sync-job.yml
+    secrets: inherit
+    with:
+      budget_minutes: ${{ inputs.budget_minutes || 120 }}
+      full_sync: ${{ inputs.full_sync == true }}
+  try3:
+    needs: [try1, try2]
+    if: ${{ always() && needs.try2.result == 'failure' }}
+    uses: ./.github/workflows/_kopis-sync-job.yml
+    secrets: inherit
+    with:
+      budget_minutes: ${{ inputs.budget_minutes || 120 }}
+      full_sync: ${{ inputs.full_sync == true }}

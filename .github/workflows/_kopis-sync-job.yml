@@ -1,0 +1,59 @@
+name: KOPIS sync job (reusable)
+
+# kopis-sync.yml 이 부르는 실제 작업. 먼저 KOPIS 접속을 확인하고 안 되면 바로 실패해
+# 호출한 쪽이 다른 러너에서 다시 시도하게 한다 (러너 IP 에 따라 접속 시간 초과가 난다).
+on:
+  workflow_call:
+    inputs:
+      budget_minutes:
+        type: number
+        default: 120
+      full_sync:
+        type: boolean
+        default: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Install
+        run: uv sync --frozen
+
+      - name: Probe KOPIS
+        run: |
+          for i in 1 2 3; do
+            if curl -sS -m 15 -o /dev/null -A "Mozilla/5.0 (compatible; assistant-report/0.1)" \
+                 "https://kopis.or.kr/openApi/restful/pblprfr?service=probe"; then
+              echo "KOPIS 접속 확인"; exit 0
+            fi
+            echo "KOPIS 접속 실패 ($i/3)"; sleep 20
+          done
+          echo "::error::이 러너에서는 KOPIS 에 접속할 수 없습니다. 다른 러너에서 다시 시도합니다."
+          exit 1
+
+      - name: Sync KOPIS ledger
+        env:
+          KOPIS_API_KEY: ${{ secrets.KOPIS_API_KEY }}
+        run: |
+          FLAGS="--budget-minutes ${{ inputs.budget_minutes }}"
+          if [ "${{ inputs.full_sync }}" = "true" ]; then FLAGS="$FLAGS --full-sync"; fi
+          uv run assistant sync-kopis $FLAGS
+
+      - name: Commit ledger
+        if: always()   # 동기화가 중간에 실패해도 그때까지의 장부는 저장한다
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/
+          if git diff --cached --quiet; then
+            echo "변경된 장부가 없습니다."
+            exit 0
+          fi
+          git commit -m "kopis: 장부 동기화 $(date -u +%Y-%m-%d)"
+          git pull --rebase origin "${GITHUB_REF_NAME}"
+          git push
