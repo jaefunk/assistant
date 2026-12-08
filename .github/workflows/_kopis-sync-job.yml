@@ -11,6 +11,10 @@ on:
       full_sync:
         type: boolean
         default: false
+      force:
+        description: "최근에 동기화했어도 다시 한다 (수동 실행용)"
+        type: boolean
+        default: false
 
 jobs:
   sync:
@@ -18,13 +22,33 @@ jobs:
     timeout-minutes: 300
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 100   # 최근 커밋으로 '이미 했는지' 판단
+      - name: Already synced recently?
+        id: guard
+        run: |
+          # 예약 실행이 몇 시간씩 밀리거나 빠지는 일이 잦아 예약을 여러 개 걸어 둔다.
+          # 그중 하나가 이미 장부를 맞췄으면(최근 20시간 안에 "kopis: 장부 동기화" 커밋) 나머지는 건너뛴다.
+          if [ "${{ inputs.force }}" = "true" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          last=$(git log -1 --format=%ct --grep='^kopis: 장부 동기화' HEAD || echo 0)
+          age=$(( $(date +%s) - ${last:-0} ))
+          if [ "$age" -lt $((20 * 3600)) ]; then
+            echo "최근 $((age / 3600))시간 전에 동기화했습니다. 이번 실행은 건너뜁니다."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: astral-sh/setup-uv@v5
+        if: steps.guard.outputs.skip != 'true'
         with:
           enable-cache: true
       - name: Install
+        if: steps.guard.outputs.skip != 'true'
         run: uv sync --frozen
 
       - name: Probe KOPIS
+        if: steps.guard.outputs.skip != 'true'
         run: |
           for i in 1 2 3; do
             if curl -sS -m 15 -o /dev/null -A "Mozilla/5.0 (compatible; assistant-report/0.1)" \
@@ -37,6 +61,7 @@ jobs:
           exit 1
 
       - name: Sync KOPIS ledger
+        if: steps.guard.outputs.skip != 'true'
         env:
           KOPIS_API_KEY: ${{ secrets.KOPIS_API_KEY }}
         run: |
@@ -45,7 +70,7 @@ jobs:
           uv run assistant sync-kopis $FLAGS
 
       - name: Commit ledger
-        if: always()   # 동기화가 중간에 실패해도 그때까지의 장부는 저장한다
+        if: always() && steps.guard.outputs.skip != 'true'   # 중간에 실패해도 그때까지의 장부는 저장
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
