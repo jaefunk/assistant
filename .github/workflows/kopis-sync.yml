@@ -2,10 +2,12 @@ name: KOPIS Sync
 
 # 메일 없이 KOPIS 공연 장부(data/kopis_performances.json)만 맞춘다.
 # 매일 01:30 KST (전날 16:30 UTC) 에 긴 시간 예산으로 돌아, 아침 리포트 실행은 증분만 보게 한다.
-# GitHub 는 정각 예약을 몰아서 처리해 몇 시간씩 늦어질 수 있어 정각을 피한다.
+# GitHub 예약 실행은 5~20시간씩 늦거나 하루씩 빠지기도 해서(2026-11~12 실측) 예비 예약을 하나 더 둔다.
+# 먼저 돈 쪽이 동기화하고 나머지는 건너뛴다.
 on:
   schedule:
     - cron: "30 16 * * *"
+    - cron: "30 18 * * *"
   workflow_dispatch:
     inputs:
       budget_minutes:
@@ -32,6 +34,7 @@ jobs:
     with:
       budget_minutes: ${{ inputs.budget_minutes || 120 }}
       full_sync: ${{ inputs.full_sync == true }}
+      force: ${{ github.event_name == 'workflow_dispatch' }}
   try2:
     needs: try1
     if: failure()
@@ -40,6 +43,7 @@ jobs:
     with:
       budget_minutes: ${{ inputs.budget_minutes || 120 }}
       full_sync: ${{ inputs.full_sync == true }}
+      force: ${{ github.event_name == 'workflow_dispatch' }}
   try3:
     needs: [try1, try2]
     if: ${{ always() && needs.try2.result == 'failure' }}
@@ -48,3 +52,4 @@ jobs:
     with:
       budget_minutes: ${{ inputs.budget_minutes || 120 }}
       full_sync: ${{ inputs.full_sync == true }}
+      force: ${{ github.event_name == 'workflow_dispatch' }}

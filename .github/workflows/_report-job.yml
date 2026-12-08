@@ -13,20 +13,43 @@ on:
       kopis_full_sync:
         type: boolean
         default: false
+      force:
+        description: "최근에 보냈어도 다시 보낸다 (수동 실행용)"
+        type: boolean
+        default: false
 
 jobs:
   report:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 100   # 최근 커밋으로 '이미 보냈는지' 판단
+      - name: Already reported recently?
+        id: guard
+        run: |
+          # 예약 실행이 몇 시간씩 밀리거나 빠지는 일이 잦아 예약을 여러 개 걸어 둔다.
+          # 그중 하나가 이미 리포트를 보냈으면(최근 20시간 안에 "report:" 커밋) 나머지는 건너뛴다.
+          if [ "${{ inputs.force }}" = "true" ]; then echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0; fi
+          last=$(git log -1 --format=%ct --grep='^report: ' HEAD || echo 0)
+          age=$(( $(date +%s) - ${last:-0} ))
+          if [ "$age" -lt $((20 * 3600)) ]; then
+            echo "최근 $((age / 3600))시간 전에 리포트를 보냈습니다. 이번 실행은 건너뜁니다."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - uses: astral-sh/setup-uv@v5
+        if: steps.guard.outputs.skip != 'true'
         with:
           enable-cache: true
       - name: Install
+        if: steps.guard.outputs.skip != 'true'
         run: uv sync --frozen
 
       - name: Probe KOPIS
-        if: inputs.require_kopis
+        if: steps.guard.outputs.skip != 'true' && inputs.require_kopis
         run: |
           for i in 1 2 3; do
             if curl -sS -m 15 -o /dev/null -A "Mozilla/5.0 (compatible; assistant-report/0.1)" \
@@ -39,6 +62,7 @@ jobs:
           exit 1
 
       - name: Generate report
+        if: steps.guard.outputs.skip != 'true'
         env:
           KOPIS_API_KEY: ${{ secrets.KOPIS_API_KEY }}
           KOPIS_FULL_SYNC: ${{ inputs.kopis_full_sync && '1' || '' }}
@@ -54,6 +78,7 @@ jobs:
         run: uv run assistant report --email --push
 
       - name: Commit report
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
