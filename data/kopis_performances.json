@@ -5010,7 +5010,7 @@
    "prfnm": "제5회 아츠앤라이프 SSP 정기연주회: COSMOS",
    "prfpdfrom": "2026.12.15",
    "prfpdto": "2026.12.15",
-   "prfstate": "공연중",
+   "prfstate": "공연완료",
    "updated": "2026-12-15"
   },
   "PF306525": {
@@ -12000,8 +12000,8 @@
    "prfnm": "클래시카 서울 기획공연: 도연수 피아노 리사이틀",
    "prfpdfrom": "2026.12.16",
    "prfpdto": "2026.12.16",
-   "prfstate": "공연예정",
-   "updated": "2026-12-14"
+   "prfstate": "공연중",
+   "updated": "2026-12-15"
   },
   "PF308636": {
    "area": "서울특별시",
@@ -12150,7 +12150,7 @@
    "prfnm": "제12회 한양 솔로이스츠 정기연주회: 베토벤 피아노 소나타 전곡 시리즈 Last",
    "prfpdfrom": "2026.12.15",
    "prfpdto": "2026.12.15",
-   "prfstate": "공연중",
+   "prfstate": "공연완료",
    "updated": "2026-12-15"
   },
   "PF308667": {
@@ -13208,11 +13208,12 @@
    "matched": [
     "정명훈"
    ],
-   "pending_report": true,
+   "pending_report": false,
    "prfnm": "아람누리 신년음악회, 정명훈 & 정경화 KBS교향악단 [고양]",
    "prfpdfrom": "2027.01.19",
    "prfpdto": "2027.01.19",
    "prfstate": "공연예정",
+   "reported": "2026-12-15",
    "updated": "2026-12-15"
   },
   "PF308952": {
@@ -13482,7 +13483,7 @@
    "prfnm": "현효원 바이올린 독주회",
    "prfpdfrom": "2026.12.16",
    "prfpdto": "2026.12.16",
-   "prfstate": "공연예정",
+   "prfstate": "공연중",
    "updated": "2026-12-15"
   },
   "PF309011": {
