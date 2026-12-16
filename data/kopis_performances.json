@@ -1,5 +1,5 @@
 {
- "last_sync": "2026-12-15",
+ "last_sync": "2026-12-16",
  "performances": {
   "PF199614": {
    "area": "서울특별시",
@@ -301,21 +301,6 @@
    "prfpdfrom": "2026.03.19",
    "prfpdto": "2026.12.17",
    "prfstate": "공연중",
-   "updated": "2026-10-16"
-  },
-  "PF287053": {
-   "area": "서울특별시",
-   "cast": "민인기, 서예리, 정민호, 김세일 등 / 민인기",
-   "checked": "2026-10-16",
-   "detail": null,
-   "fcltynm": "예술의전당 [서울]",
-   "first_seen": "2026-10-16",
-   "genrenm": "서양음악(클래식)",
-   "matched": [],
-   "prfnm": "제210회 국립합창단 정기연주회: 헨델 메시아",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
-   "prfstate": "공연예정",
    "updated": "2026-10-16"
   },
   "PF291510": {
@@ -2840,21 +2825,6 @@
    "prfstate": "공연예정",
    "updated": "2026-10-29"
   },
-  "PF304865": {
-   "area": "서울특별시",
-   "cast": "홍유진, 김나연, 반선경, 윤여훈 / ",
-   "checked": "2026-10-29",
-   "detail": null,
-   "fcltynm": "세종문화회관",
-   "first_seen": "2026-10-29",
-   "genrenm": "서양음악(클래식)",
-   "matched": [],
-   "prfnm": "홍유진 반주 리사이틀",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
-   "prfstate": "공연예정",
-   "updated": "2026-10-29"
-  },
   "PF304897": {
    "area": "서울특별시",
    "cast": " / ",
@@ -4275,8 +4245,8 @@
    "prfnm": "안려홍 피아노 독주회",
    "prfpdfrom": "2026.12.16",
    "prfpdto": "2026.12.16",
-   "prfstate": "공연예정",
-   "updated": "2026-11-11"
+   "prfstate": "공연중",
+   "updated": "2026-12-16"
   },
   "PF306091": {
    "area": "경기도",
@@ -4758,21 +4728,6 @@
    "prfstate": "공연예정",
    "updated": "2026-11-13"
   },
-  "PF306371": {
-   "area": "서울특별시",
-   "cast": "박상희, 이미영, 류문규, 정선화, 이윤숙, 방춘월, 황진영 등 / ",
-   "checked": "2026-11-13",
-   "detail": null,
-   "fcltynm": "영산아트홀",
-   "first_seen": "2026-11-13",
-   "genrenm": "서양음악(클래식)",
-   "matched": [],
-   "prfnm": "제23회 세계음악협회 정기연주회",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
-   "prfstate": "공연예정",
-   "updated": "2026-11-13"
-  },
   "PF306373": {
    "area": "서울특별시",
    "cast": "장준화 / ",
@@ -4923,21 +4878,6 @@
    "prfstate": "공연예정",
    "updated": "2026-11-17"
   },
-  "PF306463": {
-   "area": "서울특별시",
-   "cast": "김미경, 진영선, 탁윤지 / ",
-   "checked": "2026-11-17",
-   "detail": null,
-   "fcltynm": "예술의전당 [서울]",
-   "first_seen": "2026-11-17",
-   "genrenm": "서양음악(클래식)",
-   "matched": [],
-   "prfnm": "김미경 더블베이스 독주회",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
-   "prfstate": "공연예정",
-   "updated": "2026-11-17"
-  },
   "PF306477": {
    "area": "서울특별시",
    "cast": " / ",
@@ -4997,21 +4937,6 @@
    "prfpdto": "2026.12.19",
    "prfstate": "공연예정",
    "updated": "2026-11-17"
-  },
-  "PF306519": {
-   "area": "서울특별시",
-   "cast": "박서영, 이지혜, 이선미 / 박서영 등",
-   "checked": "2026-11-17",
-   "detail": null,
-   "fcltynm": "예술의전당 [서울]",
-   "first_seen": "2026-11-17",
-   "genrenm": "서양음악(클래식)",
-   "matched": [],
-   "prfnm": "제5회 아츠앤라이프 SSP 정기연주회: COSMOS",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
-   "prfstate": "공연완료",
-   "updated": "2026-12-15"
   },
   "PF306525": {
    "area": "서울특별시",
@@ -6135,21 +6060,6 @@
    "prfnm": "브로콜리너마저 연말공연: 그래도 된다면, 같이 울어줄까요?",
    "prfpdfrom": "2026.12.24",
    "prfpdto": "2026.12.26",
-   "prfstate": "공연예정",
-   "updated": "2026-11-20"
-  },
-  "PF307036": {
-   "area": "서울특별시",
-   "cast": "이철웅, 손인호, 윤상아, 유창완, 권빛나, 김소연, 김혜나 등 / 이철웅 등",
-   "checked": "2026-11-20",
-   "detail": null,
-   "fcltynm": "마포아트센터",
-   "first_seen": "2026-11-20",
-   "genrenm": "서양음악(클래식)",
-   "matched": [],
-   "prfnm": "코리안윈드오케스트라 정기연주회",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
    "prfstate": "공연예정",
    "updated": "2026-11-20"
   },
@@ -7773,36 +7683,6 @@
    "prfstate": "공연예정",
    "updated": "2026-11-27"
   },
-  "PF307570": {
-   "area": "서울특별시",
-   "cast": "서광태, 한주연, 서예지 등 / ",
-   "checked": "2026-11-27",
-   "detail": null,
-   "fcltynm": "연세대학교 백주년기념관",
-   "first_seen": "2026-11-27",
-   "genrenm": "서양음악(클래식)",
-   "matched": [],
-   "prfnm": "제45회 칸티쿰합창단 정기연주회",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
-   "prfstate": "공연예정",
-   "updated": "2026-11-27"
-  },
-  "PF307578": {
-   "area": "서울특별시",
-   "cast": "김승윤, 성이현, 이예지, 김지훈, 김지민, 전채인, 김대천 등 / 한대섭, 장희원, 전규상 등",
-   "checked": "2026-11-27",
-   "detail": null,
-   "fcltynm": "세종문화회관",
-   "first_seen": "2026-11-27",
-   "genrenm": "서양음악(클래식)",
-   "matched": [],
-   "prfnm": "포페아: 네로 황제의 사랑 쇼케이스",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
-   "prfstate": "공연예정",
-   "updated": "2026-11-27"
-  },
   "PF307586": {
    "area": "서울특별시",
    "cast": "이은미 / ",
@@ -7863,21 +7743,6 @@
    "prfstate": "공연예정",
    "updated": "2026-11-27"
   },
-  "PF307593": {
-   "area": "서울특별시",
-   "cast": " / ",
-   "checked": "2026-11-28",
-   "detail": null,
-   "fcltynm": "KBS [본관]",
-   "first_seen": "2026-11-27",
-   "genrenm": "대중음악",
-   "matched": [],
-   "prfnm": "서울 세계청년대회 특집 콘서트, THE WAY: 함께 걷는 길",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
-   "prfstate": "공연예정",
-   "updated": "2026-11-28"
-  },
   "PF307594": {
    "area": "서울특별시",
    "cast": "장범준 / ",
@@ -7890,21 +7755,6 @@
    "prfnm": "장범준 겨울 공연: 나의 정원 [서울]",
    "prfpdfrom": "2026.12.24",
    "prfpdto": "2026.12.26",
-   "prfstate": "공연예정",
-   "updated": "2026-11-27"
-  },
-  "PF307596": {
-   "area": "서울특별시",
-   "cast": "맹가은 / ",
-   "checked": "2026-11-27",
-   "detail": null,
-   "fcltynm": "콘서트홀 나누",
-   "first_seen": "2026-11-27",
-   "genrenm": "서양음악(클래식)",
-   "matched": [],
-   "prfnm": "피아니스트 맹가은, Eigene Sprache : 바로크부터 현대까지",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
    "prfstate": "공연예정",
    "updated": "2026-11-27"
   },
@@ -8031,7 +7881,7 @@
   "PF307639": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "무신사 개러지 (구. 왓챠홀)",
    "first_seen": "2026-11-28",
@@ -8041,7 +7891,7 @@
    "prfpdfrom": "2027.01.16",
    "prfpdto": "2027.01.16",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF307640": {
    "area": "경기도",
@@ -8301,7 +8151,7 @@
   "PF307712": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "SC BRIGHT HALL",
    "first_seen": "2026-12-01",
@@ -8311,7 +8161,7 @@
    "prfpdfrom": "2026.12.20",
    "prfpdto": "2026.12.20",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF307715": {
    "area": "서울특별시",
@@ -8508,21 +8358,6 @@
    "prfstate": "공연예정",
    "updated": "2026-12-02"
   },
-  "PF307764": {
-   "area": "서울특별시",
-   "cast": "김소연 / ",
-   "checked": "2026-12-01",
-   "detail": null,
-   "fcltynm": "꿈의숲아트센터",
-   "first_seen": "2026-12-01",
-   "genrenm": "서양음악(클래식)",
-   "matched": [],
-   "prfnm": "김소연 피아노 리사이틀: 모차르트 피아노 솔로 전곡 시리즈 Ⅶ",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
-   "prfstate": "공연예정",
-   "updated": "2026-12-01"
-  },
   "PF307765": {
    "area": "서울특별시",
    "cast": "김민수, 김부민 / ",
@@ -8658,21 +8493,6 @@
    "prfstate": "공연예정",
    "updated": "2026-12-01"
   },
-  "PF307815": {
-   "area": "서울특별시",
-   "cast": "이시욱, 이종은 등 / 장형준",
-   "checked": "2026-12-01",
-   "detail": null,
-   "fcltynm": "서울아트센터",
-   "first_seen": "2026-12-01",
-   "genrenm": "서양음악(클래식)",
-   "matched": [],
-   "prfnm": "예원 합창 연주회: 3학년 콘서트 콰이어",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
-   "prfstate": "공연예정",
-   "updated": "2026-12-01"
-  },
   "PF307817": {
    "area": "서울특별시",
    "cast": "도미닉 밀러, 산티아고 아리아스, 니콜라스 피즈맨, 지브 라비츠 / ",
@@ -8760,21 +8580,6 @@
    "prfnm": "Noridogam seoul mini tour [탈영역우정국]",
    "prfpdfrom": "2026.12.24",
    "prfpdto": "2026.12.24",
-   "prfstate": "공연예정",
-   "updated": "2026-12-01"
-  },
-  "PF307833": {
-   "area": "경기도",
-   "cast": "피오트르 보르코프스키, 길병민, 박윤신 등 / ",
-   "checked": "2026-12-01",
-   "detail": null,
-   "fcltynm": "평택시남부문예회관",
-   "first_seen": "2026-12-01",
-   "genrenm": "서양음악(클래식)",
-   "matched": [],
-   "prfnm": "평택 아트 커넥트 콘서트",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
    "prfstate": "공연예정",
    "updated": "2026-12-01"
   },
@@ -9138,21 +8943,6 @@
    "prfstate": "공연예정",
    "updated": "2026-12-01"
   },
-  "PF307908": {
-   "area": "서울특별시",
-   "cast": " / ",
-   "checked": "2026-12-03",
-   "detail": null,
-   "fcltynm": "긱하우스 [서대문]",
-   "first_seen": "2026-12-01",
-   "genrenm": "대중음악",
-   "matched": [],
-   "prfnm": "PIXEL PARTY vol.1",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
-   "prfstate": "공연예정",
-   "updated": "2026-12-03"
-  },
   "PF307910": {
    "area": "서울특별시",
    "cast": " / ",
@@ -9195,21 +8985,6 @@
    "prfnm": "TONE Studio Stay-easy, 염소의 뿔 개의 심장",
    "prfpdfrom": "2026.12.19",
    "prfpdto": "2026.12.19",
-   "prfstate": "공연예정",
-   "updated": "2026-12-01"
-  },
-  "PF307916": {
-   "area": "경기도",
-   "cast": "서진, 박수현, 윤소희 등 / 서진",
-   "checked": "2026-12-01",
-   "detail": null,
-   "fcltynm": "솔가람아트홀",
-   "first_seen": "2026-12-01",
-   "genrenm": "서양음악(클래식)",
-   "matched": [],
-   "prfnm": "제17회 헤이리챔버오케스트라 정기연주회: 파주시민을 위한 헤이리챔버오케스트라 송년음악회",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
    "prfstate": "공연예정",
    "updated": "2026-12-01"
   },
@@ -10518,21 +10293,6 @@
    "prfstate": "공연예정",
    "updated": "2026-12-04"
   },
-  "PF308274": {
-   "area": "서울특별시",
-   "cast": " / ",
-   "checked": "2026-12-10",
-   "detail": null,
-   "fcltynm": "옥타바리움 라이브홀",
-   "first_seen": "2026-12-08",
-   "genrenm": "대중음악",
-   "matched": [],
-   "prfnm": "OCTAVARIUM LIVE, 오늘도 아이돌 vol.39",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
-   "prfstate": "공연예정",
-   "updated": "2026-12-10"
-  },
   "PF308275": {
    "area": "경기도",
    "cast": "리처드 용재 오닐 등 / ",
@@ -10605,21 +10365,6 @@
    "prfnm": "클래시카우 (Classicow) , 숲속친구들: The Little Forest Friends",
    "prfpdfrom": "2026.12.18",
    "prfpdto": "2026.12.18",
-   "prfstate": "공연예정",
-   "updated": "2026-12-08"
-  },
-  "PF308291": {
-   "area": "인천광역시",
-   "cast": "이상림, 정경, 양귀비, 김은국, 황인교, 권오현, 이재경 등 / 박미진",
-   "checked": "2026-12-08",
-   "detail": null,
-   "fcltynm": "아트센터 인천",
-   "first_seen": "2026-12-08",
-   "genrenm": "서양음악(클래식)",
-   "matched": [],
-   "prfnm": "제6회 건축! 음악을 품다",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
    "prfstate": "공연예정",
    "updated": "2026-12-08"
   },
@@ -10776,7 +10521,7 @@
   "PF308336": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "GB가빈아트홀",
    "first_seen": "2026-12-08",
@@ -10786,7 +10531,7 @@
    "prfpdfrom": "2026.12.27",
    "prfpdto": "2026.12.27",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF308340": {
    "area": "서울특별시",
@@ -11466,7 +11211,7 @@
   "PF308495": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "무신사 개러지 (구. 왓챠홀)",
    "first_seen": "2026-12-08",
@@ -11476,7 +11221,7 @@
    "prfpdfrom": "2026.12.26",
    "prfpdto": "2026.12.26",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF308501": {
    "area": "서울특별시",
@@ -11661,7 +11406,7 @@
   "PF308554": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "MZW 무작위",
    "first_seen": "2026-12-09",
@@ -11671,7 +11416,7 @@
    "prfpdfrom": "2026.12.19",
    "prfpdto": "2026.12.19",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF308558": {
    "area": "서울특별시",
@@ -11976,7 +11721,7 @@
   "PF308633": {
    "area": "경기도",
    "cast": " / ",
-   "checked": "2026-12-11",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "고양아람누리",
    "first_seen": "2026-12-10",
@@ -11986,7 +11731,7 @@
    "prfpdfrom": "2027.03.20",
    "prfpdto": "2027.03.21",
    "prfstate": "공연예정",
-   "updated": "2026-12-11"
+   "updated": "2026-12-16"
   },
   "PF308635": {
    "area": "서울특별시",
@@ -12066,7 +11811,7 @@
   "PF308644": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "수상한창고",
    "first_seen": "2026-12-14",
@@ -12076,7 +11821,7 @@
    "prfpdfrom": "2026.12.18",
    "prfpdto": "2026.12.18",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF308651": {
    "area": "서울특별시",
@@ -12137,21 +11882,6 @@
    "prfpdto": "2026.12.19",
    "prfstate": "공연예정",
    "updated": "2026-12-10"
-  },
-  "PF308664": {
-   "area": "서울특별시",
-   "cast": "김성현, 최혜빈, 이대우, 서명현 / ",
-   "checked": "2026-12-10",
-   "detail": null,
-   "fcltynm": "금호아트홀 연세",
-   "first_seen": "2026-12-10",
-   "genrenm": "서양음악(클래식)",
-   "matched": [],
-   "prfnm": "제12회 한양 솔로이스츠 정기연주회: 베토벤 피아노 소나타 전곡 시리즈 Last",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
-   "prfstate": "공연완료",
-   "updated": "2026-12-15"
   },
   "PF308667": {
    "area": "서울특별시",
@@ -12407,21 +12137,6 @@
    "prfpdto": "2027.01.10",
    "prfstate": "공연예정",
    "updated": "2026-12-14"
-  },
-  "PF308764": {
-   "area": "서울특별시",
-   "cast": "정한결, 김석훈, 안대현, 비비안 발저 / 김민",
-   "checked": "2026-12-11",
-   "detail": null,
-   "fcltynm": "롯데콘서트홀",
-   "first_seen": "2026-12-11",
-   "genrenm": "서양음악(클래식)",
-   "matched": [],
-   "prfnm": "더 스테이지 오브 윈터",
-   "prfpdfrom": "2026.12.15",
-   "prfpdto": "2026.12.15",
-   "prfstate": "공연예정",
-   "updated": "2026-12-11"
   },
   "PF308767": {
    "area": "경기도",
@@ -12726,7 +12441,7 @@
   "PF308854": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "연세대학교 대강당",
    "first_seen": "2026-12-14",
@@ -12736,7 +12451,7 @@
    "prfpdfrom": "2026.12.26",
    "prfpdto": "2026.12.26",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF308856": {
    "area": "경기도",
@@ -12756,7 +12471,7 @@
   "PF308859": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "아스트라홀",
    "first_seen": "2026-12-14",
@@ -12766,7 +12481,7 @@
    "prfpdfrom": "2027.01.01",
    "prfpdto": "2027.01.01",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF308863": {
    "area": "서울특별시",
@@ -12846,7 +12561,7 @@
   "PF308876": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "예스24 라이브홀 (구. 악스코리아)",
    "first_seen": "2026-12-14",
@@ -12856,7 +12571,7 @@
    "prfpdfrom": "2027.04.03",
    "prfpdto": "2027.04.03",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF308894": {
    "area": "경기도",
@@ -12891,7 +12606,7 @@
   "PF308900": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "아트센터 림",
    "first_seen": "2026-12-14",
@@ -12901,12 +12616,12 @@
    "prfpdfrom": "2027.01.16",
    "prfpdto": "2027.01.16",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF308901": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "감마홀 [홍대]",
    "first_seen": "2026-12-14",
@@ -12916,7 +12631,7 @@
    "prfpdfrom": "2026.12.17",
    "prfpdto": "2026.12.17",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF308904": {
    "area": "서울특별시",
@@ -12951,7 +12666,7 @@
   "PF308910": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "우무지",
    "first_seen": "2026-12-14",
@@ -12961,7 +12676,7 @@
    "prfpdfrom": "2026.12.28",
    "prfpdto": "2026.12.28",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF308911": {
    "area": "서울특별시",
@@ -12981,7 +12696,7 @@
   "PF308915": {
    "area": "경기도",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "시흥ABC행복학습센터",
    "first_seen": "2026-12-14",
@@ -12991,7 +12706,7 @@
    "prfpdfrom": "2026.12.31",
    "prfpdto": "2026.12.31",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF308923": {
    "area": "서울특별시",
@@ -13026,7 +12741,7 @@
   "PF308932": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "예스24 라이브홀 (구. 악스코리아)",
    "first_seen": "2026-12-14",
@@ -13036,12 +12751,12 @@
    "prfpdfrom": "2027.02.21",
    "prfpdto": "2027.02.21",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF308934": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "플렉스라운지 (구. 스테이라운지, 구. 인디팍)",
    "first_seen": "2026-12-14",
@@ -13051,12 +12766,12 @@
    "prfpdfrom": "2026.12.18",
    "prfpdto": "2026.12.18",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF308935": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "에스팩토리",
    "first_seen": "2026-12-14",
@@ -13066,7 +12781,7 @@
    "prfpdfrom": "2026.12.18",
    "prfpdto": "2026.12.19",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF308936": {
    "area": "서울특별시",
@@ -13216,6 +12931,21 @@
    "reported": "2026-12-15",
    "updated": "2026-12-15"
   },
+  "PF308951": {
+   "area": "서울특별시",
+   "cast": "조영훈, 김정환 / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "아트센터 림",
+   "first_seen": "2026-12-16",
+   "genrenm": "서양음악(클래식)",
+   "matched": [],
+   "prfnm": "첼리스트 제임스 김 리사이틀: 첼로의 노래",
+   "prfpdfrom": "2026.12.29",
+   "prfpdto": "2026.12.30",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
   "PF308952": {
    "area": "서울특별시",
    "cast": "로베르토 아바도, 김보미 등 / 로베르토 아바도",
@@ -13249,7 +12979,7 @@
   "PF308959": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "Vel.R 벨르 (구. 벨로주 [홍대])",
    "first_seen": "2026-12-15",
@@ -13259,7 +12989,7 @@
    "prfpdfrom": "2027.01.03",
    "prfpdto": "2027.01.03",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF308965": {
    "area": "서울특별시",
@@ -13324,7 +13054,7 @@
   "PF308973": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "긱하우스 [서대문]",
    "first_seen": "2026-12-15",
@@ -13334,12 +13064,12 @@
    "prfpdfrom": "2027.01.22",
    "prfpdto": "2027.01.22",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF308976": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "아지토 라이브 홀",
    "first_seen": "2026-12-15",
@@ -13349,7 +13079,7 @@
    "prfpdfrom": "2027.01.04",
    "prfpdto": "2027.01.04",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF308977": {
    "area": "경기도",
@@ -13414,7 +13144,7 @@
   "PF309002": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "예술의전당 [서울]",
    "first_seen": "2026-12-15",
@@ -13424,7 +13154,7 @@
    "prfpdfrom": "2027.03.05",
    "prfpdto": "2027.03.05",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF309003": {
    "area": "서울특별시",
@@ -13440,6 +13170,21 @@
    "prfpdto": "2027.02.19",
    "prfstate": "공연예정",
    "updated": "2026-12-15"
+  },
+  "PF309004": {
+   "area": "서울특별시",
+   "cast": " / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "세토리 라이브홀",
+   "first_seen": "2026-12-16",
+   "genrenm": "대중음악",
+   "matched": [],
+   "prfnm": "MiX: ON VOL.4",
+   "prfpdfrom": "2027.01.13",
+   "prfpdto": "2027.01.13",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
   },
   "PF309005": {
    "area": "서울특별시",
@@ -13489,7 +13234,7 @@
   "PF309011": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "DDP 동대문디자인플라자",
    "first_seen": "2026-12-15",
@@ -13499,12 +13244,12 @@
    "prfpdfrom": "2026.12.29",
    "prfpdto": "2026.12.29",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF309015": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "예스24 원더로크홀",
    "first_seen": "2026-12-15",
@@ -13514,12 +13259,12 @@
    "prfpdfrom": "2027.02.24",
    "prfpdto": "2027.02.24",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF309016": {
    "area": "서울특별시",
    "cast": " / ",
-   "checked": "2026-12-15",
+   "checked": "2026-12-16",
    "detail": null,
    "fcltynm": "명화라이브홀",
    "first_seen": "2026-12-15",
@@ -13529,7 +13274,7 @@
    "prfpdfrom": "2027.01.30",
    "prfpdto": "2027.01.31",
    "prfstate": "공연예정",
-   "updated": "2026-12-15"
+   "updated": "2026-12-16"
   },
   "PF309018": {
    "area": "서울특별시",
@@ -13545,6 +13290,306 @@
    "prfpdto": "2027.01.20",
    "prfstate": "공연예정",
    "updated": "2026-12-15"
+  },
+  "PF309033": {
+   "area": "서울특별시",
+   "cast": " / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "롤링홀",
+   "first_seen": "2026-12-16",
+   "genrenm": "대중음악",
+   "matched": [],
+   "prfnm": "롤링 32주년 기념공연, Whiteusedsocks 단독 콘서트: as we are",
+   "prfpdfrom": "2027.01.15",
+   "prfpdto": "2027.01.15",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309034": {
+   "area": "서울특별시",
+   "cast": " / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "연남스페이스",
+   "first_seen": "2026-12-16",
+   "genrenm": "대중음악",
+   "matched": [],
+   "prfnm": "와라 바다 라이브2 [서울]",
+   "prfpdfrom": "2027.01.30",
+   "prfpdto": "2027.01.30",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309035": {
+   "area": "서울특별시",
+   "cast": "김영서, 정한샘, 박보연, 박지수, 송윤혜, 임하영, 엄지인 등 / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "금호아트홀 연세",
+   "first_seen": "2026-12-16",
+   "genrenm": "서양음악(클래식)",
+   "matched": [],
+   "prfnm": "클라비어라움 신년음악회",
+   "prfpdfrom": "2027.01.04",
+   "prfpdto": "2027.01.04",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309037": {
+   "area": "서울특별시",
+   "cast": "유예린 / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "일신홀",
+   "first_seen": "2026-12-16",
+   "genrenm": "서양음악(클래식)",
+   "matched": [],
+   "prfnm": "유예린 피아노 독주회",
+   "prfpdfrom": "2026.12.29",
+   "prfpdto": "2026.12.29",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309039": {
+   "area": "서울특별시",
+   "cast": "이반 피셔, 드미트리 시쉬킨 등 / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "롯데콘서트홀",
+   "first_seen": "2026-12-16",
+   "genrenm": "서양음악(클래식)",
+   "matched": [],
+   "prfnm": "이반 피셔 & 부다페스트 페스티벌 오케스트라",
+   "prfpdfrom": "2027.02.26",
+   "prfpdto": "2027.02.26",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309054": {
+   "area": "서울특별시",
+   "cast": "양진모, 강혜명, 김계영, 허영훈, 정제윤, 허종훈, 최은석 등 / 이정은, 임선경, 김소강 등",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "아르코예술극장",
+   "first_seen": "2026-12-16",
+   "genrenm": "서양음악(클래식)",
+   "matched": [],
+   "prfnm": "창작산실, 초련소신가",
+   "prfpdfrom": "2027.01.29",
+   "prfpdto": "2027.01.31",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309059": {
+   "area": "서울특별시",
+   "cast": "신동찬, 정지성 등 / 김찬진, 이다연, 류채림 등",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "꿈의숲아트센터",
+   "first_seen": "2026-12-16",
+   "genrenm": "서양음악(클래식)",
+   "matched": [],
+   "prfnm": "제1회 서울 사운드 필하모닉 오케스트라 정기연주회, Momentum",
+   "prfpdfrom": "2026.12.20",
+   "prfpdto": "2026.12.20",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309061": {
+   "area": "서울특별시",
+   "cast": "권다혜, 최지영, 김도연 / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "예술의전당 [서울]",
+   "first_seen": "2026-12-16",
+   "genrenm": "서양음악(클래식)",
+   "matched": [],
+   "prfnm": "제2회 앙상블 아리스 정기연주회",
+   "prfpdfrom": "2027.01.24",
+   "prfpdto": "2027.01.24",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309062": {
+   "area": "경기도",
+   "cast": "박대명, 양희찬 등 / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "부천아트센터",
+   "first_seen": "2026-12-16",
+   "genrenm": "서양음악(클래식)",
+   "matched": [],
+   "prfnm": "AOU 신년음악회: ODYSSEY",
+   "prfpdfrom": "2027.01.09",
+   "prfpdto": "2027.01.09",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309063": {
+   "area": "인천광역시",
+   "cast": "김지훈, 유주현, 문지훈, 정성미, 박희라, 이석늑, 임희성 등 / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "부평아트센터",
+   "first_seen": "2026-12-16",
+   "genrenm": "서양음악(클래식)",
+   "matched": [],
+   "prfnm": "제6회 송도센트럴 오케스트라 정기 연주회: 창단 10주년 기념음악회 [인천]",
+   "prfpdfrom": "2026.12.30",
+   "prfpdto": "2026.12.30",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309065": {
+   "area": "서울특별시",
+   "cast": "안드레아스 라이체, 니콜라 힐레브란트, 에마 니콜롭스카, 율리안 프레가르디엔, 율리안 하베르만, 알렉스 애시워스, 딩글 얀델 등 / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "예술의전당 [서울]",
+   "first_seen": "2026-12-16",
+   "genrenm": "서양음악(클래식)",
+   "matched": [],
+   "prfnm": "성 토마스 합창단 & 라이프치히 게반트하우스 오케스트라, 바흐 마태수난곡",
+   "prfpdfrom": "2027.03.13",
+   "prfpdto": "2027.03.13",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309066": {
+   "area": "경기도",
+   "cast": "양진산 / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "안산문화예술의전당",
+   "first_seen": "2026-12-16",
+   "genrenm": "서양음악(클래식)",
+   "matched": [],
+   "prfnm": "양진산 피아노 독주회 [안산]",
+   "prfpdfrom": "2027.01.14",
+   "prfpdto": "2027.01.14",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309067": {
+   "area": "서울특별시",
+   "cast": "김지영, 조영호 등 / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "예술의전당 [서울]",
+   "first_seen": "2026-12-16",
+   "genrenm": "서양음악(클래식)",
+   "matched": [],
+   "prfnm": "카메라타 안티콰 서울이 전하는 바로크음악 나눔 송년음악회",
+   "prfpdfrom": "2026.12.29",
+   "prfpdto": "2026.12.29",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309068": {
+   "area": "서울특별시",
+   "cast": "김도수, 이희두, 데미안 프로스트, 이희욱, 김설민, 오재협, 신종욱 등 / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "JS 아트홀 (JS ART HALL) [서울 양천]",
+   "first_seen": "2026-12-16",
+   "genrenm": "대중음악",
+   "matched": [],
+   "prfnm": "NABLA9 Live In Seoul with 사령제전2: Ghost Evil Fest 2",
+   "prfpdfrom": "2027.02.13",
+   "prfpdto": "2027.02.13",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309073": {
+   "area": "서울특별시",
+   "cast": "김대연, 서명현, 손일훈 / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "예술의전당 [서울]",
+   "first_seen": "2026-12-16",
+   "genrenm": "서양음악(클래식)",
+   "matched": [],
+   "prfnm": "김대연 첼로 리사이틀",
+   "prfpdfrom": "2027.01.22",
+   "prfpdto": "2027.01.22",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309074": {
+   "area": "인천광역시",
+   "cast": "여자경, 이혜진, 길병민 등 / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "부평아트센터",
+   "first_seen": "2026-12-16",
+   "genrenm": "서양음악(클래식)",
+   "matched": [],
+   "prfnm": "부평아트센터 안부시리즈: 신년음악회 [인천]",
+   "prfpdfrom": "2027.01.29",
+   "prfpdto": "2027.01.29",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309080": {
+   "area": "서울특별시",
+   "cast": "최은아, 김예슬, 최정우, 이수민 / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "금호아트홀 연세",
+   "first_seen": "2026-12-16",
+   "genrenm": "서양음악(클래식)",
+   "matched": [],
+   "prfnm": "최은아 플루트 독주회",
+   "prfpdfrom": "2027.01.29",
+   "prfpdto": "2027.01.29",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309082": {
+   "area": "서울특별시",
+   "cast": "치에 아야도, 시게루 모리시타 / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "XSCALA(엑스칼라)",
+   "first_seen": "2026-12-16",
+   "genrenm": "대중음악",
+   "matched": [],
+   "prfnm": "치에 아야도 내한공연: Just DO JAZZ",
+   "prfpdfrom": "2027.01.23",
+   "prfpdto": "2027.01.23",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309084": {
+   "area": "서울특별시",
+   "cast": "원현정 / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "콘서트홀 나누",
+   "first_seen": "2026-12-16",
+   "genrenm": "서양음악(클래식)",
+   "matched": [],
+   "prfnm": "와인과 함께하는 연말 청음회, 피아니스트 원현정",
+   "prfpdfrom": "2026.12.27",
+   "prfpdto": "2026.12.27",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
+  },
+  "PF309087": {
+   "area": "인천광역시",
+   "cast": "이희승 / ",
+   "checked": "2026-12-16",
+   "detail": null,
+   "fcltynm": "네이버 아레나 앳 인스파이어(구. 인스파이어 엔터테인먼트 리조트)",
+   "first_seen": "2026-12-16",
+   "genrenm": "대중음악",
+   "matched": [],
+   "prfnm": "EVAN FAN LIVE: EVERLASTING IN KOREA",
+   "prfpdfrom": "2027.01.30",
+   "prfpdto": "2027.01.31",
+   "prfstate": "공연예정",
+   "updated": "2026-12-16"
   }
  }
 }
