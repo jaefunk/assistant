@@ -11268,6 +11268,36 @@
    "prfstate": "공연예정",
    "updated": "2026-12-24"
   },
+  "PF309577": {
+   "area": "서울특별시",
+   "cast": " / ",
+   "checked": "2026-12-25",
+   "detail": null,
+   "fcltynm": "아지토 라이브 홀",
+   "first_seen": "2026-12-25",
+   "genrenm": "대중음악",
+   "matched": [],
+   "prfnm": "AZITO PLAY, 의사와 간호사",
+   "prfpdfrom": "2027.01.20",
+   "prfpdto": "2027.01.20",
+   "prfstate": "공연예정",
+   "updated": "2026-12-25"
+  },
+  "PF309581": {
+   "area": "서울특별시",
+   "cast": "신영찬 / ",
+   "checked": "2026-12-25",
+   "detail": null,
+   "fcltynm": "무신사 개러지 (구. 왓챠홀)",
+   "first_seen": "2026-12-25",
+   "genrenm": "대중음악",
+   "matched": [],
+   "prfnm": "Chan PAZU RELEASE SESSION",
+   "prfpdfrom": "2027.01.15",
+   "prfpdto": "2027.01.15",
+   "prfstate": "공연예정",
+   "updated": "2026-12-25"
+  },
   "PF309588": {
    "area": "서울특별시",
    "cast": "한가현, 박상열, 김성경, 김로운, 오소연 / ",
