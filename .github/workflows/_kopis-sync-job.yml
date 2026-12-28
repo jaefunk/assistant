@@ -23,6 +23,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # 기본값은 예약된 순간의 커밋이라, 대기하는 동안 앞 실행이 올린 커밋을 못 본다. 최신 브랜치를 받는다.
+          ref: ${{ github.ref_name }}
           fetch-depth: 100   # 최근 커밋으로 '이미 했는지' 판단
       - name: Already synced recently?
         id: guard
