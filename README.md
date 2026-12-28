@@ -38,8 +38,8 @@ uv run pytest            # 테스트
 | 워크플로 | 트리거 | 역할 |
 | --- | --- | --- |
 | `ci.yml` | push(main), PR | 린트 · 포맷 검사 · 테스트 |
-| `report.yml` | 매일 07:30 KST (22:30 UTC), 수동 실행 | 리포트 생성 → `reports/` 커밋 → 메일 발송 → 새 소식이 있으면 휴대폰 푸시. KOPIS 접속이 안 되는 러너에 걸리면 다른 러너에서 2회까지 재시도하고, 그래도 안 되면 KOPIS 없이 발송 (`_report-job.yml`) |
-| `kopis-sync.yml` | 매일 01:30 KST (16:30 UTC), 수동 실행 | 메일 없이 KOPIS 공연 장부만 동기화 (`assistant sync-kopis`). 긴 시간 예산으로 미확인 공연을 처리해 아침 실행을 가볍게 함. 접속 안 되는 러너면 바꿔서 3회까지 시도 (`_kopis-sync-job.yml`) |
+| `report.yml` | 매일 07:30 KST (22:30 UTC) + 예비 09:30·11:30 KST, 수동 실행 | 리포트 생성 → `reports/` 커밋 → 메일 발송 → 새 소식이 있으면 휴대폰 푸시. KOPIS 접속이 안 되는 러너에 걸리면 다른 러너에서 2회까지 재시도하고, 그래도 안 되면 KOPIS 없이 발송 (`_report-job.yml`) |
+| `kopis-sync.yml` | 매일 01:30 KST (16:30 UTC) + 예비 03:30 KST, 수동 실행 | 메일 없이 KOPIS 공연 장부만 동기화 (`assistant sync-kopis`). 긴 시간 예산으로 미확인 공연을 처리해 아침 실행을 가볍게 함. 접속 안 되는 러너면 바꿔서 3회까지 시도 (`_kopis-sync-job.yml`) |
 
 ### 필요한 Secrets / Variables
 
@@ -59,6 +59,8 @@ uv run pytest            # 테스트
 Gmail 이 아닌 SMTP 서버도 `SMTP_HOST`/`SMTP_PORT` 만 바꾸면 됩니다. 465 포트는 SSL, 그 외는 STARTTLS 로 접속합니다.
 
 등록 후 Actions 탭 → `Interest Report` → **Run workflow** 로 바로 한 번 보내 보세요.
+
+GitHub 의 예약 실행은 5~20시간씩 늦거나 하루씩 빠지는 일이 잦습니다(2026-11~12 실측). 그래서 예약을 여러 개 걸어 두고, 최근 20시간 안에 이미 보냈으면(`report:` 커밋) 나머지 실행은 건너뜁니다. 수동 실행은 이 검사를 건너뛰고 항상 보냅니다.
 
 ### 휴대폰 푸시 (ntfy)
 

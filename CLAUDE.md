@@ -19,8 +19,8 @@ GitHub Actions 로 정기 실행되는 관심사 정보 리포트 서비스. Pyt
 - `src/assistant/report.py` : Markdown 렌더링 및 `reports/` 저장
 - `src/assistant/mailer.py` : SMTP 메일 발송. `SMTP_USER`/`SMTP_PASSWORD`/`MAIL_TO` 환경변수 필요
 - `src/assistant/notifier.py` : ntfy 휴대폰 푸시. `NTFY_TOPIC` 있고 새 소식이 있을 때만 발송. 실패는 경고만
-- `.github/workflows/report.yml` : 매일 07:30 KST(22:30 UTC) 리포트 생성 → 커밋 → `--email` 발송 → `--push` 알림. 실제 단계는 `_report-job.yml`(재사용 워크플로). KOPIS 접속이 안 되는 러너면 메일 전에 실패시키고 다른 러너에서 2회까지 재시도, 그래도 안 되면 KOPIS 없이 발송
-- `.github/workflows/kopis-sync.yml` : 매일 01:30 KST 메일 없이 KOPIS 장부만 동기화. 실제 단계는 `_kopis-sync-job.yml`, 같은 방식으로 3회까지 러너를 바꿔 시도
+- `.github/workflows/report.yml` : 매일 07:30 KST(22:30 UTC) 리포트 생성 → 커밋 → `--email` 발송 → `--push` 알림. 실제 단계는 `_report-job.yml`(재사용 워크플로). KOPIS 접속이 안 되는 러너면 메일 전에 실패시키고 다른 러너에서 2회까지 재시도, 그래도 안 되면 KOPIS 없이 발송. GitHub 예약이 몇 시간씩 밀리거나 빠져서 예비 예약(00:30, 02:30 UTC)을 두고, 최근 20시간 안에 `report:` 커밋이 있으면 건너뜀
+- `.github/workflows/kopis-sync.yml` : 매일 01:30 KST 메일 없이 KOPIS 장부만 동기화. 실제 단계는 `_kopis-sync-job.yml`, 같은 방식으로 3회까지 러너를 바꿔 시도. 예비 예약(18:30 UTC)과 20시간 중복 방지 동일
 - `Item.standing` 은 새 소식이 아닌 '현재 상태' 항목(예정 공연 전체). 리포트에 날짜순 D-day 로 표시
 - 외부 LLM(Claude API 등) 은 쓰지 않는다. 수집은 KOPIS·RSS 같은 정형 소스만
 
